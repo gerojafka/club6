@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="fr" prefix="og: https://ogp.me/ns#">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Le secret de la jeunesse</title>
+<meta name="description" content="Un Noël avec le Groupe des Six. Touchez pour voir la vidéo.">
+
+<!-- Aperçu WhatsApp : les adresses doivent rester complètes (https://...) -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Le Groupe des Six">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Le secret de la jeunesse">
+<meta property="og:description" content="Un Noël avec le Groupe des Six. Touchez pour voir la vidéo.">
+<meta property="og:url" content="https://gerojafka.github.io/club6/">
+<meta property="og:image" content="https://gerojafka.github.io/club6/vignette.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Le secret de la jeunesse, un Noël avec le Groupe des Six">
+<meta name="twitter:card" content="summary_large_image">
+
+<meta name="theme-color" content="#04104a">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; background: #04104a; }
+  body { display: flex; align-items: center; justify-content: center; overflow: hidden; }
+  .cadre {
+    position: relative;
+    width: min(100vw, 80vh);
+    width: min(100vw, 80dvh);
+    aspect-ratio: 4 / 5;
+    background: #04104a;
+  }
+  video { display: block; width: 100%; height: 100%; object-fit: contain; }
+  #lire {
+    position: absolute; inset: 0; width: 100%; height: 100%;
+    border: 0; background: transparent; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    padding-top: 35%;
+    -webkit-tap-highlight-color: transparent;
+  }
+  #lire[hidden] { display: none; }
+  #lire svg { width: 26%; max-width: 130px; filter: drop-shadow(0 4px 14px rgba(0,0,0,.5)); }
+  #lire:focus-visible { outline: 4px solid #ffd976; outline-offset: -8px; }
+</style>
+</head>
+<body>
+<main class="cadre">
+  <video id="film" poster="affiche.jpg" preload="metadata" playsinline controls
+         src="Le%20secret%20de%20la%20jeunesse.mp4"></video>
+  <button id="lire" type="button" aria-label="Lancer la vidéo" hidden>
+    <svg viewBox="0 0 100 100" aria-hidden="true">
+      <circle cx="50" cy="50" r="47" fill="#c41c26" stroke="#fff" stroke-width="5"/>
+      <path d="M39 28 L39 72 L75 50 Z" fill="#fff"/>
+    </svg>
+  </button>
+</main>
+<script>
+  // Gros bouton de lecture ; sans JavaScript, les commandes normales restent là.
+  const film = document.getElementById('film');
+  const lire = document.getElementById('lire');
+  film.controls = false;
+  lire.hidden = false;
+  lire.addEventListener('click', () => {
+    const p = film.play();
+    if (p) p.catch(() => { film.controls = true; lire.hidden = true; });
+  });
+  film.addEventListener('play', () => { lire.hidden = true; film.controls = true; });
+  film.addEventListener('ended', () => {
+    film.controls = false;
+    film.load();            // réaffiche l'affiche
+    lire.hidden = false;
+  });
+</script>
+</body>
+</html>
